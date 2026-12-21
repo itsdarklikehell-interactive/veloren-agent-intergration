@@ -47,7 +47,7 @@ RUN cargo +nightly fetch \
      fi \
   && SHRED_META="$(find "$CARGO_HOME/registry/src" -type f -path '*/shred-0.15.0/src/meta.rs' -print -quit)" \
   && if [ -z "$SHRED_META" ]; then echo "shred-0.15.0/src/meta.rs not found in cargo registry" >&2; exit 1; fi \
-  && sed -i 's|core::ptr::invalid_mut::<R>((self as \\*mut Self).addr())|(self as *mut Self).wrapping_add(1).cast::<R>()|' "$SHRED_META" \
+  && sed -i 's|core::ptr::invalid_mut::<R>((self as \*mut Self).addr())|(self as *mut Self).wrapping_add(1).cast::<R>()|' "$SHRED_META" \
   && if grep -q 'core::ptr::invalid_mut' "$SHRED_META"; then \
        echo "shred-0.15.0 toolchain patch did not apply: invalid_mut still present" >&2; exit 1; \
      fi
