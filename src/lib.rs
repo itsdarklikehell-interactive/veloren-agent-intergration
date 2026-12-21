@@ -27,6 +27,7 @@ use vek::{Vec2, Vec3};
 mod behavior;
 use crate::behavior::{BehaviorInputs, BehaviorSystem, NEARBY_ENTITY_RADIUS};
 
+
 /// Observation schema version, emitted as `schema_version` in every JSON observation.
 pub const SCHEMA_VERSION: u32 = 1;
 

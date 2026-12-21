@@ -33,12 +33,7 @@ COPY . .
 # shred-0.15 removes core::ptr::invalid_mut; the sed below replaces the call site. It matches loosely
 # because the exact line's whitespace/type-args differ across registry revisions, and an unmatched sed
 # exits 0 silently, so we grep afterwards to fail the build if the patch did not apply.
-# CARGO_HOME lives inside the workspace (/src/.cargo), so patching no longer
-# depends on the host /usr/local/cargo/git/checkout path (same approach as the
-# .github/workflows/ci.yml nightly job). The apply is idempotent: forward-apply
-# when the patch still applies, skip when already applied (warm cache re-runs),
-# fail only on genuine conflict or upstream source drift.
-RUN cargo fetch \
+RUN cargo +nightly fetch \
   && VELOREN_SRC="$(find "$CARGO_HOME/git/checkouts" -maxdepth 8 -type f -path '*/common/base/src/userdata_dir.rs' -print -quit)" \
   && if [ -z "$VELOREN_SRC" ]; then echo "veloren weekly checkout not found after cargo fetch" >&2; exit 1; fi \
   && VELOREN_ROOT="$(cd "$(dirname "$VELOREN_SRC")/../../.." && pwd)" \
